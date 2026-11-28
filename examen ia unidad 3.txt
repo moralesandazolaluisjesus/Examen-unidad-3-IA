@@ -1,0 +1,53 @@
+Problema 12 Luis Jesús Morales Andazola
+def ejecutar_caso(numero, hechos_iniciales):
+	hechos = set(hechos_iniciales)
+	reglas_disparadas = []
+	cambio = True
+
+	
+	while cambio:
+		cambio = False
+
+		
+		if ("CORTAR_TOMACORRIENTES" in hechos
+				and "HORARIO_NOCTURNO" in hechos
+				and "SIMULAR_PRESENCIA" not in hechos):
+			hechos.add("SIMULAR_PRESENCIA")
+			reglas_disparadas.append("R4")
+			cambio = True
+
+		if ("MODO_AHORRO" in hechos
+				and "MODO_VACACIONES" in hechos
+				and "CORTAR_TOMACORRIENTES" not in hechos):
+			hechos.add("CORTAR_TOMACORRIENTES")
+			reglas_disparadas.append("R3")
+			cambio = True
+
+		
+		if ("MODO_AHORRO" in hechos
+				and "MODO_VACACIONES" not in hechos
+				and "APAGAR_CLIMATIZACION" not in hechos):
+			hechos.add("APAGAR_CLIMATIZACION")
+			reglas_disparadas.append("R2")
+			cambio = True
+
+		
+		if ("CASA_VACIA" in hechos
+				and "ALARMA_ARMADA" in hechos
+				and "MODO_AHORRO" not in hechos):
+			hechos.add("MODO_AHORRO")
+			reglas_disparadas.append("R1")
+			cambio = True
+
+	print("Caso", numero)
+	print("Reglas disparadas:", " -> ".join(reglas_disparadas) if reglas_disparadas else "ninguna")
+	print("Hechos finales:", sorted(hechos))
+	print()
+
+
+
+ejecutar_caso(1, {
+	"CASA_VACIA", "ALARMA_ARMADA", "MODO_VACACIONES", "HORARIO_NOCTURNO"
+})
+ejecutar_caso(2, {"CASA_VACIA", "ALARMA_ARMADA"})
+ejecutar_caso(3, {"CASA_VACIA", "HORARIO_NOCTURNO"})
