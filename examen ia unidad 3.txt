@@ -1,4 +1,4 @@
-Problema 12 Luis Jesús Morales Andazola
+# Problema 12 Luis Jesús Morales Andazola
 def ejecutar_caso(numero, hechos_iniciales):
 	hechos = set(hechos_iniciales)
 	reglas_disparadas = []
